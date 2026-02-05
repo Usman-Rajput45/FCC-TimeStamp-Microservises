@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timestamp Microservice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Timestamp Microservice</h1>
+    
+    <div class="info-section">
+      <h2>API Endpoints</h2>
+      <p><strong>GET /api/:date?</strong> - Convert a date to Unix timestamp and UTC string</p>
+      <p><strong>Examples:</strong></p>
+      <ul>
+        <li><code>/api/</code> - Returns current date and time</li>
+        <li><code>/api/2015-12-25</code> - Accepts date strings</li>
+        <li><code>/api/1451001600000</code> - Accepts Unix timestamps</li>
+      </ul>
+    </div>
+
+    <div class="test-section">
+      <h2>Test the API</h2>
+      <div class="input-group">
+        <input 
+          type="text" 
+          id="dateInput" 
+          placeholder="Enter a date (e.g., 2015-12-25 or 1451001600000)"
+          class="date-input"
+        >
+        <button onclick="testApi()" class="test-btn">Test</button>
+      </div>
+      
+      <div id="result" class="result-section" style="display: none;">
+        <h3>Result:</h3>
+        <pre id="resultOutput"></pre>
+      </div>
+    </div>
+
+    <div class="example-section">
+      <h2>Quick Examples</h2>
+      <button onclick="testExample('2015-12-25')" class="example-btn">Test: 2015-12-25</button>
+      <button onclick="testExample('1451001600000')" class="example-btn">Test: 1451001600000 (Unix)</button>
+      <button onclick="testExample('invalid-date')" class="example-btn">Test: Invalid Date</button>
+      <button onclick="testExample('')" class="example-btn">Test: Current Time</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
